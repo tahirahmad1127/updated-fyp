@@ -393,12 +393,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         appBar: _selectedIndex == 0 ? AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          leadingWidth: 70,
+          leadingWidth: 60,
           leading: Padding(
-            padding: const EdgeInsets.only(left: 12),
+            padding: const EdgeInsets.only(left: 8),
             child: GestureDetector(
               onTap: () => Navigator.pushNamed(context, ProfileScreen.routeName),
               child: const CircleAvatar(
+                radius: 20,
                 backgroundImage: AssetImage('assets/images/logo.png'),
               ),
             ),
@@ -406,20 +407,27 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           title: Text(
             'Energy Dashboard',
             style: GoogleFonts.poppins(
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.w600,
               color: isDark ? Colors.white : Colors.black,
             ),
+            overflow: TextOverflow.visible,
           ),
+          titleSpacing: 8,
           actions: [
             IconButton(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              constraints: const BoxConstraints(),
               onPressed: () => Navigator.pushNamed(context, AlertsNotificationsScreen.routeName),
-              icon: Icon(Icons.notifications_none, color: isDark ? Colors.white : Colors.black),
+              icon: Icon(Icons.notifications_none, color: isDark ? Colors.white : Colors.black, size: 22),
             ),
             IconButton(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              constraints: const BoxConstraints(),
               onPressed: () => Navigator.pushNamed(context, SettingsScreen.routeName),
-              icon: Icon(Icons.settings_outlined, color: isDark ? Colors.white : Colors.black),
+              icon: Icon(Icons.settings_outlined, color: isDark ? Colors.white : Colors.black, size: 22),
             ),
+            const SizedBox(width: 8),
           ],
         ) : null, // Return null to hide AppBar on other tabs
 
